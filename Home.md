@@ -2,7 +2,7 @@
 ## Diseño e implementación de red para SurConnect IT Solutions
 
 **Contenidos:**
-- Metodología
+- [Metodología](Metodología)
 - Resultados
 - Preguntas
 - Resultados y Análisis

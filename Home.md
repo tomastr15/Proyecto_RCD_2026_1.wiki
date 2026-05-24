@@ -4,7 +4,7 @@
 **Contenidos:**
 - [Metodología](Metodología)
 - Resultados
-- [Preguntas Guía](Preguntas_Guía)
+- [Preguntas Guía](Preguntas Guía)
 - Resultados y Análisis
 - Retos y Soluciones
 - Conclusiones y Referencias

@@ -8,4 +8,4 @@
 - [Resultados y Análisis](Resultados_y_Análisis)
 - Retos y Soluciones
 - Conclusiones y Referencias
-- Uso de IA
+- [Uso de IA](Uso_de_IA)

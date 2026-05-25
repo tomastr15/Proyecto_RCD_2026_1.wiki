@@ -5,6 +5,6 @@
 - [Metodología](Metodología)
 - Resultados
 - [Preguntas Guía](Preguntas_Guía)
-- Resultados y Análisis
+- [Resultados y Análisis](Resultados_y_Análisis)
 - Retos y Soluciones
 - Conclusiones y Referencias

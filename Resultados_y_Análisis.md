@@ -35,10 +35,10 @@ Se parte del bloque inicial 10.10.0.0/16, con una cantidad total de 65534 hosts 
 ### Segmentación en zonas
 
 La red se segmenta en cuatro zonas de seguridad separadas, controladas por el router con pfSense.
-- LAN: Es la zona donde operan los equipos de los empleados, dividida en las VLANs 10 (Empleados generales) y 20 (Soporte técnico).
-- Zona Interna: En esta zona se alojan los servidores internos que no son accesibles desde internet (Servidor Windows y Servidor de Distribución de Software).
-- DMZ: Es la zona donde se aloja el servidor web corporativo, accesible de forma controlada desde la LAN e Internet únicamente por HTTPS en el puerto 443.
-- WAN: Es el enlace punto a punto entre pfSense y el router ISP que establece la conexión a Internet. 
+- **LAN:** Es la zona donde operan los equipos de los empleados, dividida en las VLANs 10 (Empleados generales) y 20 (Soporte técnico).
+- **Zona Interna:** En esta zona se alojan los servidores internos que no son accesibles desde internet (Servidor Windows y Servidor de Distribución de Software).
+- **DMZ:** Es la zona donde se aloja el servidor web corporativo, accesible de forma controlada desde la LAN e Internet únicamente por HTTPS en el puerto 443.
+- **WAN:** Es el enlace punto a punto entre pfSense y el router ISP que establece la conexión a Internet. 
 
 ### Dispositivo de control de acceso
 Se decidió usar un router con pfSense como dispositivo central de control de acceso por su capacidad de cumplir simultáneamente las funciones de firewall stateful, router inter-zona, NAT y proxy de filtrado de contenido en un solo dispositivo. No requiere dispositivos adicionales para cumplir con los requerimientos 1, 2 y 3 establecidos. 

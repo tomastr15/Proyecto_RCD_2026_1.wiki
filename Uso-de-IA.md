@@ -1,0 +1,2 @@
+- Primer chat para la propuesta de la topología [aquí](https://claude.ai/share/555fe341-d327-4e8e-b434-86de0aeb863e)
+- Chat para la virtualización de la propuesta [aquí](https://claude.ai/share/bc657310-1ffc-44b2-bbef-46c5fe5a5024)

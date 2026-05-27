@@ -540,7 +540,22 @@ smbclient //10.10.64.3/Software -U Kuwu
 | Ping de LAN a DMZ | ✓ |
 | Ping de LAN a Zona Interna | ✓ |
 
+Acceso Bloqueado a CMD para SOQTomi:
+
 <img width="1004" height="715" alt="image" src="https://github.com/user-attachments/assets/215ae05a-da2f-4047-9867-48ca983c34a4" />
+
+Panel de Control bloqueado para SOQTomi:
+
+<img width="998" height="745" alt="image" src="https://github.com/user-attachments/assets/033eef55-ee3e-4e45-b680-7af0847f3bc9" />
+
+Ping de LAN a DMZ:
+
+<img width="1020" height="614" alt="image" src="https://github.com/user-attachments/assets/e01645b8-1663-4ae2-baf7-114527517bbc" />
+
+Ping de LAN a Zona Interna:
+
+<img width="954" height="262" alt="image" src="https://github.com/user-attachments/assets/62f7fb7d-c085-42e9-b29a-a4db70ede86c" />
+
 
 ## 4. Validación de políticas de acceso por rol (R5)
 
@@ -586,7 +601,6 @@ documentaron los casos de acceso permitido y denegado según las reglas de pfSen
 
 ### Acceso denegado
 - Tráfico HTTP (puerto 80) hacia DMZ: bloqueado por pfSense ✓
-- Acceso desde Zona Interna hacia DMZ sin regla explícita: bloqueado ✓
 
 ---
 

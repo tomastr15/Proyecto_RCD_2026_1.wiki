@@ -2,11 +2,11 @@
 
 El desarrollo del proyecto permitió diseñar e implementar una infraestructura de red empresarial segmentada que resuelve los cinco problemas identificados por el Gerente de TI de SurConnect IT Solutions. A través de la aplicación de conceptos de segmentación por zonas, control de acceso perimetral y autenticación centralizada, se logró construir una solución funcional que cumple con los requerimientos R1 a R7 establecidos en el enunciado.
 
+El diseño de la zona LAN presentó un reto de direccionamiento que evidenció las limitaciones del subnetting clásico. Dividir la subred /18 en dos segmentos iguales mediante VLSM habría generado dos bloques de 8.190 hosts, insuficiente para los 9.000 empleados actuales con proyección de crecimiento del 30%. La solución adoptada fue mantener una única subred /18 y diferenciar los grupos por rango de IPs: los equipos de soporte técnico reciben IPs estáticas al final del rango, mientras que el resto queda disponible para los empleados vía DHCP. Este enfoque permite escalar ambos grupos sin reestructurar el esquema de direccionamiento, y pfSense aplica las políticas diferenciadas mediante un alias que identifica el rango de soporte técnico.
+
 La implementación de pfSense como nodo central demostró ser una decisión acertada, ya que permitió consolidar las funciones de firewall, router, NAT y proxy de filtrado de contenido en una sola máquina virtual, reduciendo la complejidad del entorno virtualizado sin sacrificar funcionalidad. La integración de Active Directory con los equipos cliente Windows y Linux evidenció la importancia de una fuente de autenticación centralizada para gestionar políticas de acceso diferenciadas por rol de forma consistente y escalable.
 
 Los retos encontrados durante la implementación, particularmente el orden de las reglas de firewall y la sincronización de tiempo para Kerberos, reforzaron la comprensión práctica de cómo los protocolos de red interactúan entre sí y la importancia de planificar el orden de configuración antes de implementar. Estos problemas también evidenciaron que el diseño teórico y la implementación práctica requieren ajustes iterativos basados en el comportamiento real de los sistemas.
-
-Como recomendaciones para una implementación futura se propone eliminar las reglas por defecto "Default allow LAN to any" de pfSense para aplicar una política de denegación total por defecto, configurar SSL Bump en Squid para extender el filtrado de contenido al tráfico HTTPS, e implementar un servidor de logs centralizado para correlacionar eventos de seguridad entre todos los dispositivos de la red.
 
 ## Referencias
 

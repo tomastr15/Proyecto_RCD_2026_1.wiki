@@ -96,3 +96,15 @@ Se parte del bloque inicial 10.10.0.0/16, con una cantidad total de 65534 hosts 
 | Windows Server 2022 | 10.10.64.2 | Permite la centralización de autenticación de todos los empleados mediante Active Directory, aplicación de políticas dependiendo del rol mediante GPOs, asignación de IPs mediante DHCP y resolución de los nombres de dominio internos por DNS. | Zona Interna |
 | Linux Debian (Archivos) | 10.10.64.3 | Permite que los analistas de soporte técnico accedan al software aprobado mediante SMB o FTP, restringiendo el acceso a solamente ese grupo por Active Directory. | Zona Interna |
 | Linux Debian (Nginx) | 10.10.64.34 | Es donde se encuentra alojado el sitio web de SurConnect IT Solutions mediante HTTPS, que se puede acceder tanto desde la LAN como   desde internet únicamente por el puerto 443.  | DMZ |
+
+## Montaje
+
+La infraestructura fue montada en VMware Workstation como hipervisor, seleccionado por su capacidad de crear redes internas independientes (LAN Segments) que permiten aislar cada zona a nivel de hipervisor sin depender de configuración de VLANs. Se crearon seis máquinas virtuales: pfSense (FreeBSD), Windows Server 2022, dos VMs con Debian 12 para los servidores internos, una VM con Debian 12 para la DMZ, una VM con Windows 11 para los equipos cliente de empleados y una VM con Debian 12 para el equipo de soporte técnico. Cada VM fue conectada a la red interna correspondiente a su zona según el diseño de arquitectura propuesto.
+
+## Configuración
+
+La configuración siguió un orden lógico de dependencias: primero pfSense como nodo central, luego el Windows Server como fuente de autenticación y DNS, después los servidores de archivos y web, y finalmente los equipos cliente. Este orden fue necesario porque cada componente depende del anterior para funcionar correctamente: los equipos cliente necesitan el DNS del Windows Server para unirse al dominio, y el Windows Server necesita las reglas de pfSense para ser accesible desde la LAN. En pfSense se configuraron las interfaces, las reglas de firewall por zona, Squid con SquidGuard para el filtrado web y NTP para la sincronización de hora. En Windows Server se configuraron AD DS, DHCP, DNS y las GPOs diferenciadas por rol. En los servidores Debian se configuraron Samba, vsftpd y Nginx con certificado TLS autofirmado.
+
+## Verificación
+
+La verificación se realizó mediante pruebas funcionales en cada componente de la infraestructura. Se verificó la conectividad entre zonas mediante ping y tracert, la resolución de nombres mediante nslookup, la autenticación en el dominio desde ambos equipos cliente, la aplicación correcta de GPOs mediante gpresult, el acceso al repositorio de software desde el equipo de soporte mediante smbclient, y el acceso al portal corporativo desde la LAN mediante navegador web. Adicionalmente se verificó el comportamiento del firewall ante tráfico no autorizado, confirmando que las reglas de bloqueo funcionan según el diseño de mínimo privilegio.

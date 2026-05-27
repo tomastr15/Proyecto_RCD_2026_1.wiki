@@ -8,7 +8,7 @@ La implementación de pfSense como nodo central demostró ser una decisión acer
 
 Los retos encontrados durante la implementación, particularmente el orden de las reglas de firewall y la sincronización de tiempo para Kerberos, reforzaron la comprensión práctica de cómo los protocolos de red interactúan entre sí y la importancia de planificar el orden de configuración antes de implementar. Estos problemas también evidenciaron que el diseño teórico y la implementación práctica requieren ajustes iterativos basados en el comportamiento real de los sistemas.
 
-##Roles
+## Roles
 
 - Alejandro: Encargado de la implementación y el montaje de las máquinas virtuales
 - Simón: Apoyo técnico para la implementación del proyecto y solución de errores

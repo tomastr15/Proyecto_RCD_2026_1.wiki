@@ -130,21 +130,24 @@ DHCP: no
 
 | Protocolo | Source | Destino | Puerto | Descripción |
 |---|---|---|---|---|
-| TCP/UDP | LAN subnet | 10.10.64.2 | 53 | DNS a Windows Server |
-| TCP | LAN subnet | 10.10.64.2 | 3389 | RDP Windows Server |
-| TCP | LAN subnet | OPT1 subnet | 22 | SSH administración servidores |
-| TCP | Alias Soporte | 10.10.64.3 | 21 | FTP servidor archivos |
-| TCP | Alias Soporte | 10.10.64.3 | 445 | SMB servidor archivos |
-| TCP/UDP | LAN subnet | 10.10.64.2 | 88 | Kerberos AD |
-| TCP | LAN subnet | 10.10.64.34 | 443 | LAN a DMZ HTTPS |
-| TCP/UDP | LAN subnet | 10.10.64.2 | 389 | LDAP Active Directory |
-| TCP/UDP | LAN subnet | 10.10.64.2 | 135 | RPC Active Directory |
-| TCP/UDP | LAN subnet | 10.10.64.2 | 636 | LDAPS |
-| TCP | LAN subnet | 10.10.64.2 | 464 | Kerberos password |
-| TCP | LAN subnet | 10.10.64.2 | 3268 | Global Catalog |
-| Block IPv4 | LAN subnet | OPT1 subnet | * | Bloquear LAN a Interna (al final) |
+| TCP/UDP | LAN subnets | 10.10.64.2 | 53 | DNS a Windows Server |
+| TCP | LAN subnets | 10.10.64.2 | 3389 (MS RDP) | RDP Windows Server |
+| TCP | LAN subnets | OPT1 subnets | 22 (SSH) | SSH administración servidores |
+| TCP | Soporte | 10.10.64.3 | 21 (FTP) | Soporte a FTP servidor archivos |
+| TCP | Soporte | 10.10.64.3 | 445 (MS DS) | Soporte a SMB servidor archivos |
+| TCP/UDP | LAN subnets | 10.10.64.2 | 88 | Kerberos AD |
+| TCP | LAN subnets | 10.10.64.34 | 443 (HTTPS) | LAN a DMZ HTTPS |
+| TCP/UDP | LAN subnets | 10.10.64.2 | 389 (LDAP) | LDAP Active Directory |
+| TCP/UDP | LAN subnets | 10.10.64.2 | 135 | RPC Active Directory |
+| TCP/UDP | LAN subnets | 10.10.64.2 | 636 (LDAP/S) | LDAPS |
+| TCP | LAN subnets | 10.10.64.2 | 464 | Kerberos password |
+| TCP | LAN subnets | 10.10.64.2 | 3268 | Global Catalog |
+| TCP | LAN subnets | 10.10.64.34 | 80 (HTTP) | Bloquear HTTP a DMZ |
+| Block IPv4 | LAN subnets | OPT1 subnets | * | Bloquear LAN a Interna |
 
-<img width="918" height="565" alt="image" src="https://github.com/user-attachments/assets/864e7245-b3a8-4784-8969-2d85ed1143f4" />
+<img width="954" height="619" alt="image" src="https://github.com/user-attachments/assets/7b7fbdbe-097a-465c-821d-1c97814e54ba" />
+
+<img width="976" height="499" alt="image" src="https://github.com/user-attachments/assets/b089816d-72a5-4b4c-a4b5-b6b7b098da9a" />
 
 **Alias Soporte:** Firewall → Aliases → Name: Soporte, Type: Host, Rango: 10.10.63.200–10.10.63.254
 
@@ -174,7 +177,7 @@ DHCP: no
 |---|---|---|---|---|
 | TCP | any | 10.10.64.34 | 443 | Internet a DMZ HTTPS |
 
-<img width="1057" height="342" alt="image" src="https://github.com/user-attachments/assets/99c43504-aa6e-41b9-87ee-3cfff42f3e58" />
+<img width="967" height="434" alt="image" src="https://github.com/user-attachments/assets/d5b52a3e-ee0d-40e5-a0f1-37ff382c2eb2" />
 
 ### 3.4 Squid Proxy y SquidGuard
 
@@ -597,10 +600,15 @@ documentaron los casos de acceso permitido y denegado según las reglas de pfSen
 
 ### Acceso permitido
 - Desde PC Empleados (LAN): https://rrttsm.net → portal carga correctamente ✓
+
+<img width="784" height="220" alt="image" src="https://github.com/user-attachments/assets/4c09cfee-b0c3-4526-be58-902f542ec553" />
+
 - Desde PC Empleados (LAN): https://www.rrttsm.net → portal carga correctamente ✓
 
 ### Acceso denegado
 - Tráfico HTTP (puerto 80) hacia DMZ: bloqueado por pfSense ✓
+
+<img width="807" height="459" alt="image" src="https://github.com/user-attachments/assets/97dad3d9-5fd0-4c05-a2fe-0dc830343d1a" />
 
 ---
 

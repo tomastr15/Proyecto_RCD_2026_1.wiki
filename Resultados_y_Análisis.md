@@ -36,6 +36,7 @@ Se parte del bloque inicial 10.10.0.0/16, con una cantidad total de 65534 hosts 
 
 La red se segmenta en cuatro zonas de seguridad separadas, controladas por el router con pfSense.
 - **LAN:** Es la zona donde operan los equipos de los empleados, dividida en las VLANs 10 (Empleados generales) y 20 (Soporte técnico).
+> En la implementación de la red se reestructuró las VLANs a el mismo segmento de red para la LAN debido a que dividirla en 2 deja muchos hosts para Soporte y no suficientes para Empleados, asi que se reservaron espacios en el final del rango para Soporte, administrados con reglas de Firewall para acceso.
 - **Zona Interna:** En esta zona se alojan los servidores internos que no son accesibles desde internet (Servidor Windows y Servidor de Distribución de Software).
 - **DMZ:** Es la zona donde se aloja el servidor web corporativo, accesible de forma controlada desde la LAN e Internet únicamente por HTTPS en el puerto 443.
 - **WAN:** Es el enlace punto a punto entre pfSense y el router ISP que establece la conexión a Internet. 

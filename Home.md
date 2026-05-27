@@ -5,6 +5,6 @@
 - [Metodología](Metodología)
 - [Preguntas Guía](Preguntas_Guía)
 - [Resultados y Análisis](Resultados_y_Análisis)
-- Retos y Soluciones
+- [Retos y Soluciones](Retos_y_Soluciones)
 - Conclusiones y Referencias
 - [Uso de IA](Uso_de_IA)

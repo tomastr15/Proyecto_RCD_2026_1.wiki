@@ -1,3 +1,9 @@
+### Rediseño de las VLANs
+
+**Causa:** Para implementar VLANs diferenciadas entre empleados y soporte técnico dentro del bloque `/18` asignado a la LAN, se requería dividir el rango en subredes. Sin embargo, dado que las subredes deben definirse en potencias de 2, la división más cercana resultaba en dos bloques de aproximadamente 8.190 hosts cada uno, lo cual era insuficiente para los ~9.000 empleados proyectados con crecimiento del 30%.
+
+**Solución:** Se optó por no segmentar la LAN en subredes separadas por VLAN, manteniendo el bloque completo `10.10.0.0/18` como una sola red. En su lugar, se definió por convención que el rango `10.10.63.101–10.10.63.254` al final del bloque queda reservado para los equipos de soporte técnico con IPs estáticas, mientras que el rango `10.10.0.2–10.10.63.100` se asigna dinámicamente a empleados por DHCP. Esto también permite escalabilidad en caso de agregar más segmentos o requerir más empleados de un tipo u otro. El control de acceso diferenciado se implementa en pfSense mediante un alias que identifica el rango de soporte, permitiendo aplicar reglas de firewall específicas para ese grupo sin necesidad de reestructurar el direccionamiento.
+
 ### pfSense no conectaba a servidores Netgate (Capa de Red)
 
 **Causa:** Durante la configuración inicial de pfSense, la interfaz WAN fue configurada con una dirección IP estática. Sin embargo, el rango de IPs asignado no era compatible con el rango NAT que VMware utiliza internamente para el adaptador NAT, lo que impedía que pfSense estableciera conectividad con el exterior y por tanto no podía acceder a los repositorios de Netgate para instalar paquetes.
